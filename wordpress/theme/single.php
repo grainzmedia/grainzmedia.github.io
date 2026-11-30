@@ -1,49 +1,43 @@
 <?php
 /**
- * A single Insights article.
+ * A single Insights article. Same markup as articlePage() in tools/insights.mjs (static site).
+ * The closing line comes from the post's "cta_text" custom field and links to the contact form.
  */
 get_header();
 
 while ( have_posts() ) :
 	the_post();
-	$gm_prev = get_previous_post();
-	$gm_next = get_next_post();
+	$gm_kicker = gm_post_kicker();
+	$gm_cta    = trim( (string) get_post_meta( get_the_ID(), 'cta_text', true ) );
+	if ( '' === $gm_cta ) {
+		$gm_cta = 'Discuss your plans with GrainzMedia';
+	}
+	$gm_type = in_array( $gm_kicker, array( 'Retail Media', 'Performance Marketing' ), true ) ? '?type=' . rawurlencode( $gm_kicker ) : '';
 	?>
 <main id="main">
   <div class="page-body">
-    <article <?php post_class(); ?>>
-      <header class="container post-hero reveal">
-        <p class="post-meta"><?php echo gm_post_meta(); // phpcs:ignore WordPress.Security.EscapeOutput ?></p>
-        <h1><?php the_title(); ?></h1>
+    <article <?php post_class( 'article' ); ?>>
+      <header class="container article-head reveal">
+        <?php if ( $gm_kicker ) : ?>
+        <p class="kicker"><a href="<?php echo esc_url( gm_url( 'insights' ) ); ?>"><?php echo esc_html( $gm_kicker ); ?></a></p>
+        <?php endif; ?>
+        <h1 class="article-title"><?php the_title(); ?></h1>
       </header>
       <?php if ( has_post_thumbnail() ) : ?>
-        <div class="container post-feature reveal"><?php the_post_thumbnail( 'gm-feature', array( 'class' => 'rounded-img', 'sizes' => '(min-width: 1440px) 1376px, 92vw', 'loading' => 'eager', 'fetchpriority' => 'high' ) ); ?></div>
+      <div class="container article-media"><?php the_post_thumbnail( 'gm-feature', array( 'class' => 'article-img', 'sizes' => '(min-width: 1440px) 1376px, 92vw', 'loading' => 'eager', 'fetchpriority' => 'high' ) ); ?></div>
       <?php endif; ?>
-      <div class="container entry">
-        <div class="entry-content">
+      <div class="container article-body reveal">
+        <div class="article-text entry-content">
           <?php
           the_content();
           wp_link_pages( array( 'before' => '<p class="post-pages">Pages: ', 'after' => '</p>' ) );
           ?>
         </div>
+        <p class="article-cta"><a href="<?php echo esc_url( gm_url( 'contact', $gm_type ) ); ?>"><?php echo esc_html( $gm_cta ); ?><svg class="arrow-icon" viewBox="0 0 28 16" aria-hidden="true"><path d="M0 8h25M18 1.5 25.5 8 18 14.5"/></svg></a></p>
       </div>
     </article>
-
-    <nav class="container post-nav" aria-label="More articles">
-      <a class="post-nav-all underline" href="<?php echo esc_url( gm_url( 'insights' ) ); ?>">All Insights</a>
-      <?php if ( $gm_prev || $gm_next ) : ?>
-      <div class="post-nav-links">
-        <?php if ( $gm_next ) : ?>
-          <a href="<?php echo esc_url( get_permalink( $gm_next ) ); ?>" rel="next"><small>Newer</small><?php echo esc_html( get_the_title( $gm_next ) ); ?></a>
-        <?php else : ?>
-          <span></span>
-        <?php endif; ?>
-        <?php if ( $gm_prev ) : ?>
-          <a class="is-prev" href="<?php echo esc_url( get_permalink( $gm_prev ) ); ?>" rel="prev"><small>Older</small><?php echo esc_html( get_the_title( $gm_prev ) ); ?></a>
-        <?php endif; ?>
-      </div>
-      <?php endif; ?>
-    </nav>
+    <nav class="container article-back" aria-label="Insights"><a class="underline" href="<?php echo esc_url( gm_url( 'insights' ) ); ?>">All insights</a></nav>
+    <div class="article-end"><div class="dome"></div></div>
   </div>
 </main>
 	<?php

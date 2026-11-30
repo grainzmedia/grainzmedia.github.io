@@ -6,6 +6,7 @@ Static site (HTML/CSS/JS, no framework). Pages are assembled from templates by a
 ```
 src/partials/   head.html, header.html, footer.html   (shared across pages)
 src/pages/      one file per page; first line is a JSON front-matter comment
+src/insights/   one file per Insights article (front matter + body paragraphs) → <slug>.html and the cards on insights.html
 assets/         css, js, img (photos/ holds generated responsive renditions)
 tools/          build.mjs (templates → HTML), images.sh (photo renditions), photos/ (photo masters)
 ```
@@ -29,6 +30,11 @@ node tools/build-wp.mjs     # → dist/grainzmedia/ and dist/grainzmedia.zip
 - Home, Retail Media, Performance Marketing, About and Contact always show the built-in design. Press, Privacy Policy and Cookie Policy show their placeholder until you write content for them in the editor.
 - Old static URLs such as `/about.html` redirect to the new pages.
 - The contact form in the theme posts to WordPress instead of the Google Form: each submission is saved under **Enquiries** in the admin and emailed to the site's admin address (Settings → General). The static site keeps using the Google Form.
+
+## Insights articles
+Each article is `src/insights/<slug>.html`: a JSON front-matter comment (`order`, `title`, `category` = `retail` or `performance`, `image`, `imageAlt`, `excerpt`, `cta`, optional `sources`) followed by the body as `<p>` paragraphs. `node tools/build.mjs` writes `<slug>.html` and the cards on `insights.html` (every third card, starting with the first, is the wide card with a photo).
+
+In WordPress the articles are ordinary posts. The theme creates the articles from `src/insights` as published posts (with featured image, category, excerpt and the closing line in the `cta_text` custom field) the next time an admin opens the dashboard after installing or updating the theme. Each article is created only once, so edits or deletions made in WordPress stay; new files added to `src/insights` are created on the next update. From then on, write new articles in WordPress.
 
 ## Adding a photo
 Drop a master JPEG in `tools/photos/`, run `bash tools/images.sh`, then use it in a page with

@@ -12,6 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 require get_template_directory() . '/inc/setup.php';
 require get_template_directory() . '/inc/enquiries.php';
+require get_template_directory() . '/inc/insights-seed.php';
 
 /** Page metadata generated from the static site's front matter, keyed by slug ("index" = front page). */
 function gm_pages() {
@@ -115,7 +116,6 @@ add_action(
 		add_theme_support( 'responsive-embeds' );
 		add_theme_support( 'align-wide' );
 		add_theme_support( 'html5', array( 'search-form', 'gallery', 'caption', 'style', 'script' ) );
-		add_image_size( 'gm-card', 960, 540, true );
 		add_image_size( 'gm-feature', 1920, 0 );
 	}
 );
@@ -272,16 +272,17 @@ add_filter(
 	}
 );
 
-/** "Category · 26 November 2026" line for a post. */
-function gm_post_meta( $link = true ) {
-	$out  = '';
-	$cats = get_the_category();
-	if ( $cats && 'uncategorized' !== $cats[0]->slug ) {
-		$name = esc_html( $cats[0]->name );
-		$out .= ( $link ? '<a href="' . esc_url( get_category_link( $cats[0] ) ) . '">' . $name . '</a>' : $name ) . '<span aria-hidden="true"> · </span>';
+/** The label above an article's title: its stream ("Retail Media" / "Performance Marketing") or category name. */
+function gm_post_kicker( $post = null ) {
+	$cats = get_the_category( $post ? $post : get_the_ID() );
+	if ( ! $cats || 'uncategorized' === $cats[0]->slug ) {
+		return '';
 	}
-	$out .= '<time datetime="' . esc_attr( get_the_date( 'c' ) ) . '">' . esc_html( get_the_date() ) . '</time>';
-	return $out;
+	$streams = array(
+		'retail'      => 'Retail Media',
+		'performance' => 'Performance Marketing',
+	);
+	return isset( $streams[ $cats[0]->slug ] ) ? $streams[ $cats[0]->slug ] : $cats[0]->name;
 }
 
 /* ---------- Old static URLs (/about.html) → new pages ---------- */
@@ -299,6 +300,12 @@ add_action(
 		$pages = gm_pages();
 		if ( '404' !== $m[1] && isset( $pages[ $m[1] ] ) ) {
 			wp_safe_redirect( gm_url( $m[1] ), 301 );
+			exit;
+		}
+		// Static Insights article (/retail-is-part-of-….html) → its post.
+		$post = get_page_by_path( $m[1], OBJECT, 'post' );
+		if ( $post && 'publish' === $post->post_status ) {
+			wp_safe_redirect( get_permalink( $post ), 301 );
 			exit;
 		}
 	}
