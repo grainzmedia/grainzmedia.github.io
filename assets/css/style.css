@@ -68,10 +68,10 @@ b, strong { font-weight: 700; }
 .site-header {
   position: sticky; top: 0; z-index: 50;
   height: var(--header-h);
-  /* Navy scrim over the ice-to-navy header art so the nav reads at ≥4.5:1; the pale glow stays behind the wordmark */
+  /* Navy scrim over the ice-to-navy header gradient so the nav reads at ≥4.5:1; the pale glow stays behind the wordmark */
   background:
     linear-gradient(90deg, rgba(15, 45, 65, 0) 0%, rgba(15, 45, 65, .1) 20%, rgba(15, 45, 65, .55) 38%, rgba(15, 45, 65, .45) 65%, rgba(15, 45, 65, 0) 100%),
-    #0f2438 url("../img/header-gradient.jpg") center / 100% 100% no-repeat;
+    linear-gradient(90deg, #99d7e2 0%, #73a8b6 25%, #4c7888 50%, #25485b 75%, #0e2f42 90%, #011d32 100%);
 }
 .site-header .container { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
 .brand img { height: clamp(34px, 2.65vw, 52px); width: auto; }
