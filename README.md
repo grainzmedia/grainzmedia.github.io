@@ -42,7 +42,6 @@ Drop a master JPEG in `tools/photos/`, run `bash tools/images.sh`, then use it i
 
 ## To finish before launch
 - `SITE_URL` defaults to https://www.grainzmedia.com (canonical, Open Graph and sitemap URLs). Override with `SITE_URL=https://other-domain node tools/build.mjs` if needed.
-- Confirm the LinkedIn URL in `src/partials/footer.html` (currently a placeholder guess).
 - Replace the placeholder Privacy / Cookie / Press pages with real content.
 - Enquiry form: until a Google Form is connected (below) it opens the visitor's mail client.
 

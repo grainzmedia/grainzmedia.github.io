@@ -48,7 +48,7 @@ Confirmed as truthful differentiators:
 - Pages: Home, Retail Media, Performance Marketing, Insights, About, Contact, Press, Privacy, Cookie Policy, 404.
 - Page architecture currently leads with Retail Media (nav order, homepage hero order and proof order). Brand marketers were confirmed as the primary audience in init, so this ordering is an open tension. Treat it as a decision for shape or new-work, not something to change silently.
 - English is en-SG with British spelling (commercialise, optimise). Locale is Singapore.
-- Open items from README: confirm the LinkedIn URL (currently a guess), replace placeholder Privacy, Cookie and Press pages with real content, connect the enquiry form, and rebuild with the real `SITE_URL` once a custom domain exists.
+- Open items from README: replace placeholder Privacy, Cookie and Press pages with real content, connect the enquiry form, and rebuild with the real `SITE_URL` once a custom domain exists.
 - Insights is "coming soon" for both tracks. The three insight themes are Building a Retail Media Network, From Footfall to Audience, and Connecting Physical Impressions with Digital Action.
 
 ## Brand Commitments
