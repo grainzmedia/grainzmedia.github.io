@@ -19,7 +19,7 @@ while ( have_posts() ) :
     <article <?php post_class( 'article' ); ?>>
       <header class="container article-head reveal">
         <?php if ( $gm_kicker ) : ?>
-        <p class="kicker"><a href="<?php echo esc_url( gm_url( 'insights' ) ); ?>"><?php echo esc_html( $gm_kicker ); ?></a></p>
+        <p class="kicker"><a href="<?php echo esc_url( gm_url( 'insights' ) ); ?>" data-insights-back><?php echo esc_html( $gm_kicker ); ?></a></p>
         <?php endif; ?>
         <h1 class="article-title"><?php the_title(); ?></h1>
       </header>
@@ -36,7 +36,8 @@ while ( have_posts() ) :
         <p class="article-cta"><a href="<?php echo esc_url( gm_url( 'contact', $gm_type ) ); ?>"><?php echo esc_html( $gm_cta ); ?><svg class="arrow-icon" viewBox="0 0 28 16" aria-hidden="true"><path d="M0 8h25M18 1.5 25.5 8 18 14.5"/></svg></a></p>
       </div>
     </article>
-    <nav class="container article-back" aria-label="Insights"><a class="underline" href="<?php echo esc_url( gm_url( 'insights' ) ); ?>">All insights</a></nav>
+    <nav class="container article-back" aria-label="Insights"><a class="underline" href="<?php echo esc_url( gm_url( 'insights' ) ); ?>" data-insights-back>All insights</a></nav>
+    <?php get_template_part( 'template-parts/related' ); ?>
     <div class="article-end"><div class="dome"></div></div>
   </div>
 </main>

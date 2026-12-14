@@ -71,7 +71,7 @@ for (const a of insights) {
     out: `${a.slug}.html`, nav: 'insights', bodyClass: 'page-article',
     title: `${a.title} — GrainzMedia Insights`, description: a.excerpt,
     preload: a.image, preloadSizes: '(min-width: 1440px) 1376px, 92vw',
-  }, articlePage(a, manifest), `${a.slug}.html`);
+  }, articlePage(a, manifest, insights), `${a.slug}.html`);
 }
 
 const today = new Date().toISOString().slice(0, 10);

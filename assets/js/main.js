@@ -89,6 +89,66 @@
     restart();
   });
 
+  // ---------- Insights: return to where the visitor left the list ----------
+  // The list page remembers its URL and scroll position; "All insights" on an article goes back to that spot.
+  const INSIGHTS_KEY = 'gm-insights-pos';
+  const RESTORE_KEY = 'gm-insights-restore';
+  const store = {
+    get: k => { try { return JSON.parse(sessionStorage.getItem(k)); } catch { return null; } },
+    set: (k, v) => { try { sessionStorage.setItem(k, JSON.stringify(v)); } catch { /* private mode */ } },
+    del: k => { try { sessionStorage.removeItem(k); } catch { /* private mode */ } },
+  };
+  if (document.querySelector('.insight-list')) {
+    if (store.get(RESTORE_KEY)) {
+      store.del(RESTORE_KEY);
+      const saved = store.get(INSIGHTS_KEY);
+      if (saved && saved.url === location.href) {
+        if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+        scrollTo({ top: saved.y, behavior: 'instant' });
+      }
+    }
+    let pending = false;
+    const save = () => { pending = false; store.set(INSIGHTS_KEY, { url: location.href, y: Math.round(scrollY) }); };
+    addEventListener('scroll', () => { if (!pending) { pending = true; requestAnimationFrame(save); } }, { passive: true });
+    addEventListener('pagehide', save);
+    save();
+  }
+  document.querySelectorAll('[data-insights-back]').forEach(link => link.addEventListener('click', e => {
+    const saved = store.get(INSIGHTS_KEY);
+    if (!saved || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    e.preventDefault();
+    // Came straight from the list: going back restores it exactly (and instantly, from the back/forward cache).
+    if (document.referrer === saved.url && history.length > 1) { history.back(); return; }
+    store.set(RESTORE_KEY, true);
+    location.href = saved.url;
+  }));
+
+  // ---------- Rails (horizontal card carousels, e.g. "More like this") ----------
+  document.querySelectorAll('[data-rail]').forEach(root => {
+    const track = root.querySelector('[data-rail-track]');
+    const prev = root.querySelector('[data-rail-prev]');
+    const next = root.querySelector('[data-rail-next]');
+    if (!track) return;
+    const update = () => {
+      const max = track.scrollWidth - track.clientWidth - 2;
+      root.classList.toggle('is-static', max <= 0);
+      if (prev) prev.disabled = track.scrollLeft <= 2;
+      if (next) next.disabled = track.scrollLeft >= max;
+    };
+    const step = dir => {
+      const item = track.firstElementChild;
+      const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+      const w = item ? item.getBoundingClientRect().width + gap : track.clientWidth * 0.8;
+      const per = Math.max(1, Math.floor((track.clientWidth + gap) / w));
+      track.scrollBy({ left: dir * w * per, behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+    };
+    prev?.addEventListener('click', () => step(-1));
+    next?.addEventListener('click', () => step(1));
+    track.addEventListener('scroll', update, { passive: true });
+    addEventListener('resize', update);
+    update();
+  });
+
   // ---------- Scroll reveal (with sibling stagger) ----------
   document.querySelectorAll('.glass, .engine, .pill').forEach((el, _, all) => {
     el.classList.add('reveal');

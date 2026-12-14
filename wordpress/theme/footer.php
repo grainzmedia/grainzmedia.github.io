@@ -33,7 +33,7 @@
       </div>
     </div>
     <p class="footer-legal">
-      <a href="<?php echo esc_url( gm_url( 'privacy' ) ); ?>">Privacy Policy</a><span aria-hidden="true">•</span><a href="<?php echo esc_url( gm_url( 'cookies' ) ); ?>">Cookie Policy</a><span aria-hidden="true">•</span><a href="https://www.linkedin.com/in/grainz-media-468585257" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a><span aria-hidden="true">•</span><span>© <span data-year><?php echo esc_html( gmdate( 'Y' ) ); ?></span> GrainzMedia</span>
+      <a href="<?php echo esc_url( gm_url( 'privacy' ) ); ?>">Privacy Policy</a><span aria-hidden="true">•</span><a href="<?php echo esc_url( gm_url( 'cookies' ) ); ?>">Cookie Policy</a><span aria-hidden="true">•</span><a href="https://www.linkedin.com/company/grainzmedia" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a><span aria-hidden="true">•</span><span>© <span data-year><?php echo esc_html( gmdate( 'Y' ) ); ?></span> GrainzMedia</span>
     </p>
   </div>
 </footer>
