@@ -458,9 +458,11 @@ b, strong { font-weight: 700; }
 @media (max-width: 720px) {
   :root { --fs-body: 1.05rem; --fs-small: .98rem; }
   .btn-lg { min-width: 0; width: 100%; }
+  .hero .eyebrow { margin-bottom: .8em; }
+  .hero .lede { margin: 1.7em 0 52px; }
   .btn-row { flex-direction: column; }
   .split-card .items, .suitable .items, .strategy .slide .items { flex-direction: column; gap: 2px; }
-  .split-card .items li + li::before, .suitable .items li + li::before
+  .split-card .items li + li::before, .suitable .items li + li::before { display: none; }
   .engines { grid-template-columns: 1fr; }
   .engine + .engine { border-left: 0; border-top: 1px solid rgba(255, 255, 255, .7); margin-top: 22px; padding-top: 22px; }
   .pills { grid-template-columns: 1fr; gap: 26px; }
